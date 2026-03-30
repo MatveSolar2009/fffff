@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Журнал работ</h1>
+{% for job in jobs %}
+<h2>Работа #{{ job.id }}</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr class="table-secondary">
+            <th scope="col">Название работы</th>
+            <th scope="col">Ответственный</th>
+            <th scope="col">Продолжительность, ч</th>
+            <th scope="col">Команда</th>
+            <th scope="col">Завершена</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>{{ job.job }}</td>
+            <td>{{ job.team_leader }}</td>
+            <td>{{ job.work_size }}</td>
+            <td>{{ job.collaborators }}</td>
+            <td>{% if job.is_finished %}Да{% else %}Нет{% endif %}</td>
+        </tr>
+    </tbody>
+</table>
+{% endfor %}
+{% endblock %}
